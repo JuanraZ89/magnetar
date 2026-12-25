@@ -22,6 +22,10 @@ MainActor.assumeIsolated {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Appearance.applySaved()
+        Updater.shared.present = { isShown in
+            guard let model = Self.model else { return }
+            if isShown { if model.sheet == nil { model.sheet = .update } } else if case .update = model.sheet { model.sheet = nil }
+        }
         Updater.shared.start()
         if Bundle.main.bundleIdentifier != nil { UNUserNotificationCenter.current().delegate = self }
         // `--library` keeps a trial apart from the real list.
@@ -46,6 +50,8 @@ MainActor.assumeIsolated {
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler done: @escaping () -> Void) {
         if let id = response.notification.request.content.userInfo["id"] as? String, let torrent = Self.model?.torrents[id] { Self.model?.reveal([torrent]) }
+        // With the window closed, opening the app again brings it back.
+        if response.notification.request.content.userInfo["update"] != nil { NSWorkspace.shared.open(Bundle.main.bundleURL); Updater.shared.check() }
         done()
     }
 }
@@ -171,6 +177,7 @@ private struct SnapshotRoot: View {
         case "create": return [start, { model.sheet = .create }]
         case "feed": return [start, { model.sheet = .feed(model.library.feeds[0]) }]
         case "remove": return [start, { model.sheet = .remove([model.rows[0]]) }]
+        case "update": return [start, { model.page = .overview; Updater.shared.pretend(.found, DemoContent.release); model.sheet = .update }]
         case "limits": return [start, { model.sheet = .limits([model.rows[0]]) }]
         default: return select("ubuntu", .general)
         }

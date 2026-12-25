@@ -18,7 +18,7 @@ A native app, written in Swift on top of [libtorrent](https://libtorrent.org), t
 
 Also: queue, labels, speed and ratio limits, slow mode with a schedule, watched folder, block lists, proxy, encryption, DHT, µTP, WebTorrent peers, super seeding, and making your own torrents.
 
-Dark and light, English and Spanish, and it updates by itself.
+Dark and light, English and Spanish. It tells you when there is a new version, and can install them by itself.
 
 ![The list of torrents, with the peers of one of them](docs/images/peers.png)
 
@@ -29,7 +29,7 @@ You need macOS 15 or later on Apple silicon.
 1. Download the zip from the [latest release](https://github.com/ounce-jailbreak/magnetar/releases/latest), open it, and move Magnetar to Applications.
 2. Open it. The app is not notarized by Apple, so macOS will refuse the first time: go to **System Settings › Privacy & Security** and choose **Open Anyway**.
 
-That is only once. From then on new versions install by themselves, each one checked against the key inside the app. You can turn that off in Settings.
+That is only once. The app tells you when there is a new version, shows what is new, and installs it with one click, after checking it against the key inside the app. Turn on “Update by itself”, there or in Settings, and it will not ask again.
 
 ## Build it
 

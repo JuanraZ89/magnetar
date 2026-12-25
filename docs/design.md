@@ -21,6 +21,6 @@ scripts/snapshots.sh Magnetar OUT overview list peers
 SNAPSHOT_FLAGS="--light --language es --size 1280x840" scripts/snapshots.sh Magnetar OUT overview
 ```
 
-Scenes: `empty`, `overview`, `list`, `compact`, `general`, `files`, `peers`, `trackers`, `speed`, `feeds`, `settings`, `add`, `link`, `create`, `feed`, `remove`, `limits`. They are in `main.swift`.
+Scenes: `empty`, `overview`, `list`, `compact`, `general`, `files`, `peers`, `trackers`, `speed`, `feeds`, `settings`, `update`, `add`, `link`, `create`, `feed`, `remove`, `limits`. They are in `main.swift`.
 
 The icon is drawn with the app's own star: `scripts/icon.sh` makes it again.

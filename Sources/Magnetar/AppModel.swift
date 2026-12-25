@@ -33,9 +33,10 @@ import TorrentBridge
     enum Page { case overview, torrents, feeds, settings }
     enum Tab: String, CaseIterable { case general, files, peers, trackers, speed }
     enum Sheet: Identifiable {
-        case add, link, create, remove([Torrent]), label([Torrent]), limits([Torrent]), trackers(Torrent), feed(Feed?), renameLabel(TorrentLabel)
+        case update, add, link, create, remove([Torrent]), label([Torrent]), limits([Torrent]), trackers(Torrent), feed(Feed?), renameLabel(TorrentLabel)
         var id: String {
             switch self {
+            case .update: "update"
             case .add: "add"
             case .link: "link"
             case .create: "create"

@@ -8,6 +8,7 @@ struct SheetView: View {
 
     var body: some View {
         switch sheet {
+        case .update: UpdateSheet()
         case .add: if let draft = model.drafts.first { AddSheet(model: model, draft: draft).id(draft.id) }
         case .link: LinkSheet(model: model)
         case .create: CreateSheet(model: model)

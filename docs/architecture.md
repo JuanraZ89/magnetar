@@ -23,7 +23,7 @@ TorrentBridge ── libtorrent, OpenSSL, Boost (vendor/)
 - `Streamer` serves a file that is still arriving to a player, only on 127.0.0.1 and at an address that cannot be guessed. `Player` chooses which one opens it.
 - `Feeds` reads RSS and Atom and decides what to take. A new feed is read once before its rules start, so it does not download everything it already had.
 - `Importer` reads the folders of qBittorrent and Transmission. It never writes in them, and what it brings comes in paused: two programs writing the same files is how downloads break.
-- `Updater` wraps Sparkle. Without `SUFeedURL` in Info.plist, as in builds made by hand, it does nothing.
+- `Updater` is Sparkle with our own dialog, `UpdateSheet`. Each version interrupts once and then waits in the sidebar. Without `SUFeedURL` in Info.plist, as in builds made by hand, it does nothing.
 
 ## Rules that must not break
 

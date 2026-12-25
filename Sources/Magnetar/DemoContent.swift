@@ -4,6 +4,8 @@ import TorrentBridge
 
 /// Made-up torrents for the pictures of the design. Nothing here touches the network.
 @MainActor enum DemoContent {
+    static let release = Updater.Release(version: "1.0", notes: ["Films open faster while they are still downloading.", "Feeds can be sorted by hand.", "Fixes the ratio of torrents that were moved to another disk."])
+
     static func fill(_ model: AppModel) {
         let now = Date()
         var generator = Steady(7)
