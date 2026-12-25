@@ -1,0 +1,6 @@
+"NSDownloadsFolderUsageDescription" = "Para guardar ahí tus descargas.";
+"NSDocumentsFolderUsageDescription" = "Para guardar ahí tus descargas.";
+"NSDesktopFolderUsageDescription" = "Para guardar ahí tus descargas.";
+"NSRemovableVolumesUsageDescription" = "Para guardar ahí tus descargas.";
+"NSNetworkVolumesUsageDescription" = "Para guardar ahí tus descargas.";
+"NSLocalNetworkUsageDescription" = "Para encontrar pares en tu red y abrir el puerto en el router.";
