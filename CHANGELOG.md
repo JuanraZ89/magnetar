@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+- The star takes less than half the processor time it did, and none when nobody is looking.
+
 ## 0.9.0
 
 First public version.

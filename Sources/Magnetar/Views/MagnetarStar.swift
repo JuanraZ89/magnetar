@@ -43,7 +43,7 @@ struct MagnetarStar: View {
     private static let ice = Color(red: 0.78, green: 0.89, blue: 1), blush = Color(red: 1, green: 0.80, blue: 0.88)
 
     var body: some View {
-        Motion(rate: 40, isRunning: isRunning) { time in
+        Motion(rate: down + up > 0 ? 30 : 20, isRunning: isRunning) { time in
             Canvas { context, area in
                 let liveliness = min(1, Self.pace(down + up) * 3)
                 draw(&context, area, Frame(turn: spin.advance(to: time, speed: 0.16 + liveliness * 0.22), center: CGPoint(x: area.width / 2, y: area.height / 2), unit: area.height * size),
@@ -55,13 +55,13 @@ struct MagnetarStar: View {
     }
 
     private func draw(_ context: inout GraphicsContext, _ area: CGSize, _ frame: Frame, _ fall: Double, _ rise: Double, _ time: Double, _ liveliness: Double) {
-        let center = frame.center, unit = frame.unit
+        let center = frame.center, unit = frame.unit, glow = context.fixed(Theme.glow), counter = context.fixed(Theme.counter)
         func disc(_ radius: Double) -> Path { Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)) }
         let north = frame.place(0, 5, 0), south = frame.place(0, -5, 0)
-        let poles = GraphicsContext.Shading.linearGradient(Gradient(colors: [Theme.glow, Theme.glow.opacity(0.75), Theme.counter.opacity(0.75), Theme.counter]), startPoint: CGPoint(x: north.x, y: north.y), endPoint: CGPoint(x: south.x, y: south.y))
+        let poles = GraphicsContext.Shading.linearGradient(Gradient(colors: [glow, glow.opacity(0.75), counter.opacity(0.75), counter]), startPoint: CGPoint(x: north.x, y: north.y), endPoint: CGPoint(x: south.x, y: south.y))
 
         // Its light on everything around.
-        context.fill(disc(unit * 6.5), with: .radialGradient(Gradient(stops: [.init(color: Theme.glow.opacity(0.34 + liveliness * 0.16), location: 0), .init(color: Theme.glow.opacity(0.10), location: 0.42), .init(color: .clear, location: 1)]), center: center, startRadius: unit * 0.6, endRadius: unit * 6.5))
+        context.fill(disc(unit * 6.5), with: .radialGradient(Gradient(stops: [.init(color: glow.opacity(0.34 + liveliness * 0.16), location: 0), .init(color: glow.opacity(0.10), location: 0.42), .init(color: .clear, location: 1)]), center: center, startRadius: unit * 0.6, endRadius: unit * 6.5))
 
         // The field, part of it behind the star and part of it in front.
         var behind = Path(), before = Path()
@@ -71,9 +71,11 @@ struct MagnetarStar: View {
                 var last: Point?
                 for step in 0...steps {
                     let point = frame.field(shell, longitude, edge + (.pi - 2 * edge) * Double(step) / Double(steps)), here = CGPoint(x: point.x, y: point.y)
+                    // One stroke for as long as it stays on the same side of the star.
                     if let last {
-                        let start = CGPoint(x: last.x, y: last.y)
-                        if point.z < 0 { behind.move(to: start); behind.addLine(to: here) } else { before.move(to: start); before.addLine(to: here) }
+                        let isBehind = point.z < 0, start = CGPoint(x: last.x, y: last.y)
+                        if step == 1 || isBehind != (last.z < 0) { if isBehind { behind.move(to: start) } else { before.move(to: start) } }
+                        if isBehind { behind.addLine(to: here) } else { before.addLine(to: here) }
                     }
                     last = point
                 }
@@ -83,7 +85,7 @@ struct MagnetarStar: View {
             for (width, opacity) in isPlain ? [(6.0, 0.10), (1.9, 0.95)] : [(7.0, 0.05), (3.2, 0.13), (1.1, 0.75)] {
                 var layer = context
                 layer.opacity = opacity * strength
-                layer.stroke(path, with: poles, style: .init(lineWidth: width, lineCap: .round))
+                layer.stroke(path, with: poles, style: .init(lineWidth: width, lineCap: .round, lineJoin: .round))
             }
         }
 
@@ -106,12 +108,12 @@ struct MagnetarStar: View {
         }
 
         field(behind, 0.42)
-        if north.z < 0 { beam(1, Theme.glow) } else { beam(-1, Theme.counter) }
+        if north.z < 0 { beam(1, glow) } else { beam(-1, counter) }
         particles(&context, frame, fall, rise, isFront: false)
 
         // The star.
         let breath = 1 + 0.018 * sin(time * 2.1)
-        context.fill(disc(unit * 2.0 * breath), with: .radialGradient(Gradient(stops: [.init(color: .white.opacity(0.85), location: 0.42), .init(color: Self.ice.opacity(0.42), location: 0.55), .init(color: Theme.glow.opacity(0.14), location: 0.78), .init(color: .clear, location: 1)]), center: center, startRadius: 0, endRadius: unit * 2.0 * breath))
+        context.fill(disc(unit * 2.0 * breath), with: .radialGradient(Gradient(stops: [.init(color: .white.opacity(0.85), location: 0.42), .init(color: Self.ice.opacity(0.42), location: 0.55), .init(color: glow.opacity(0.14), location: 0.78), .init(color: .clear, location: 1)]), center: center, startRadius: 0, endRadius: unit * 2.0 * breath))
         context.fill(disc(unit), with: .radialGradient(Gradient(stops: [.init(color: .white, location: 0), .init(color: .white, location: 0.45), .init(color: Self.ice, location: 0.82), .init(color: Color(red: 0.50, green: 0.70, blue: 1), location: 1)]), center: CGPoint(x: center.x - unit * 0.12, y: center.y - unit * 0.14), startRadius: 0, endRadius: unit * 1.12))
         var noise = Steady(41)
         var surface = context
@@ -124,12 +126,13 @@ struct MagnetarStar: View {
         }
 
         field(before, 0.95)
-        if north.z >= 0 { beam(1, Theme.glow) } else { beam(-1, Theme.counter) }
+        if north.z >= 0 { beam(1, glow) } else { beam(-1, counter) }
         particles(&context, frame, fall, rise, isFront: true)
     }
 
     private func particles(_ context: inout GraphicsContext, _ frame: Frame, _ fall: Double, _ rise: Double, isFront: Bool) {
         guard !isPlain else { return }
+        let glow = context.fixed(Theme.glow), counter = context.fixed(Theme.counter)
         var noise = Steady(77)
         for index in 0..<170 {
             let isDown = index < 110, start = Double.random(in: 0...1, using: &noise), haste = Double.random(in: 0.7...1.4, using: &noise), weight = Double.random(in: 0...1, using: &noise)
@@ -144,7 +147,7 @@ struct MagnetarStar: View {
             let head = place(way), tail = place(max(0, way - 0.045))
             // Nothing is seen against something that bright.
             guard (head.z >= 0) == isFront, hypot(head.x - frame.center.x, head.y - frame.center.y) > frame.unit * 1.08 else { continue }
-            let fade = min(1, way * 5) * min(1, (1 - way) * 8), color = isDown ? Theme.glow : Theme.counter, bright = isDown ? Self.ice : Self.blush, dot = (0.9 + weight * 1.5) * (1 + head.z * 0.04)
+            let fade = min(1, way * 5) * min(1, (1 - way) * 8), color = isDown ? glow : counter, bright = isDown ? Self.ice : Self.blush, dot = (0.9 + weight * 1.5) * (1 + head.z * 0.04)
             context.stroke(Path { $0.move(to: CGPoint(x: tail.x, y: tail.y)); $0.addLine(to: CGPoint(x: head.x, y: head.y)) },
                            with: .linearGradient(Gradient(colors: [color.opacity(0), color.opacity(0.9 * fade)]), startPoint: CGPoint(x: tail.x, y: tail.y), endPoint: CGPoint(x: head.x, y: head.y)), style: .init(lineWidth: dot * 1.1, lineCap: .round))
             context.fill(Path(ellipseIn: CGRect(x: head.x - dot * 3, y: head.y - dot * 3, width: dot * 6, height: dot * 6)), with: .radialGradient(Gradient(colors: [color.opacity(0.55 * fade), .clear]), center: CGPoint(x: head.x, y: head.y), startRadius: 0, endRadius: dot * 3))
