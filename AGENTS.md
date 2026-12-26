@@ -22,6 +22,7 @@ Run one suite at a time with `--filter`. There is no linter: match the code arou
 - `Sources/MagnetarUI`: the design. [docs/design.md](docs/design.md)
 - `Sources/Lingo`: translations. [docs/translations.md](docs/translations.md)
 - `Sources/Magnetar`: the app. [docs/architecture.md](docs/architecture.md)
+- `docs/index.html` and `docs/site`: [the web page](https://juanraz89.github.io/magnetar/), in English and Spanish, without a build step. A push to `main` publishes it. It finds the latest release by itself.
 - `vendor/`: built, not committed. Do not edit it.
 
 ## Rules

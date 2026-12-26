@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-en-title="Magnetar: a BitTorrent client for the Mac" data-es-title="Magnetar: un cliente BitTorrent para el Mac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetar: a BitTorrent client for the Mac</title>
+<meta name="description" content="A free and open source BitTorrent client for the Mac. Plays while it downloads, stops everything if the VPN drops, and has no ads.">
+<meta name="theme-color" content="#060911">
+<link rel="canonical" href="https://juanraz89.github.io/magnetar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Magnetar">
+<meta property="og:description" content="A BitTorrent client for the Mac. Native, free and open source, without ads.">
+<meta property="og:url" content="https://juanraz89.github.io/magnetar/">
+<meta property="og:image" content="https://juanraz89.github.io/magnetar/site/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/icon.png">
+<link rel="preload" href="site/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/site.css">
+<script>
+  try { document.documentElement.lang = (localStorage.getItem("language") || navigator.language).startsWith("es") ? "es" : "en"; } catch {}
+</script>
+</head>
+<body>
+<div class="stage">
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <canvas class="star" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="home" href="./"><img src="site/icon.png" alt="" width="34" height="34">Magnetar</a>
+    <a class="other" href="https://juanraz89.github.io/mtpformac/">MTP for Mac</a>
+    <a href="https://github.com/JuanraZ89/magnetar">GitHub</a>
+    <div class="languages" role="group" data-label-en="Language" data-label-es="Idioma">
+      <button value="en" aria-label="English">EN</button><button value="es" aria-label="Español">ES</button>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="words">
+      <h1><span lang="en">Torrents you can watch before they finish</span><span lang="es">Torrents que ves antes de que acaben</span></h1>
+      <p lang="en">Magnetar is a BitTorrent client made for the Mac. Free, open source and without ads.</p>
+      <p lang="es">Magnetar es un cliente BitTorrent hecho para el Mac. Gratis, de código abierto y sin anuncios.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/JuanraZ89/magnetar/releases/latest"><span lang="en">Download for Mac</span><span lang="es">Descargar para Mac</span></a>
+        <a href="#install"><span lang="en">How to install it</span><span lang="es">Cómo se instala</span></a>
+      </div>
+      <p class="small"><span class="version"></span><span lang="en">macOS 15 or later, Apple silicon.</span><span lang="es">macOS 15 o posterior, Apple silicon.</span></p>
+    </div>
+    <div class="network" hidden>
+      <button class="switch" type="button" role="switch" aria-checked="true"><span class="wide">VPN</span><i aria-hidden="true"></i></button>
+      <p class="state" role="status"></p>
+      <p class="speeds wide" aria-hidden="true"><span class="down"></span><span class="up"></span></p>
+    </div>
+  </main>
+</div>
+
+<div class="window front">
+  <img lang="en" src="site/peers-en.webp" width="2000" height="1323" alt="The list of torrents in Magnetar, with the peers of one of them drawn around the Mac">
+  <img lang="es" src="site/peers-es.webp" width="2000" height="1323" loading="lazy" alt="La lista de torrents de Magnetar, con los pares de uno de ellos dibujados alrededor del Mac">
+</div>
+
+<section class="watch">
+  <h2><span lang="en">What you are about to watch comes first</span><span lang="es">Lo que vas a ver llega primero</span></h2>
+  <p class="lead" lang="en">Films open in the built-in player, IINA or VLC. Jump to another scene and Magnetar fetches those pieces before the rest.</p>
+  <p class="lead" lang="es">Las películas se abren en el reproductor integrado, IINA o VLC. Salta a otra escena y Magnetar trae esas piezas antes que las demás.</p>
+  <div class="player" hidden>
+    <canvas class="pieces" aria-hidden="true"></canvas>
+    <input class="scene" type="range" min="0" max="100" step="0.1" value="22" data-label-en="Where you are in the film" data-label-es="Por dónde vas en la película">
+    <p class="small"><span lang="en">Drag to jump to another scene. In blue, what has already arrived.</span><span lang="es">Arrastra para saltar a otra escena. En azul, lo que ya ha llegado.</span></p>
+  </div>
+</section>
+
+<section class="rest">
+  <div class="big">
+    <h2><span lang="en">Bring your torrents with you</span><span lang="es">Tráete tus torrents</span></h2>
+    <p class="lead" lang="en">Magnetar takes them from qBittorrent or Transmission with their folders and progress. It changes nothing of theirs, so you can go back whenever you like.</p>
+    <p class="lead" lang="es">Magnetar los coge de qBittorrent o Transmission con sus carpetas y su progreso. No les cambia nada, así que puedes volver cuando quieras.</p>
+  </div>
+  <ul>
+    <li><h3><span lang="en">New episodes by themselves</span><span lang="es">Los capítulos nuevos, solos</span></h3>
+      <p lang="en">It follows RSS feeds and downloads what matches your words, each episode only once.</p>
+      <p lang="es">Sigue canales RSS y descarga lo que encaja con tus palabras, cada capítulo una sola vez.</p></li>
+    <li><h3><span lang="en">You choose before it starts</span><span lang="es">Eliges antes de empezar</span></h3>
+      <p lang="en">Files, folder and label, also for magnet links.</p>
+      <p lang="es">Archivos, carpeta y etiqueta, también con enlaces magnet.</p></li>
+    <li><h3><span lang="en">Slow when you need the network</span><span lang="es">Lento cuando necesitas la red</span></h3>
+      <p lang="en">Limits for speed and ratio, a queue, and a slow mode with its own schedule.</p>
+      <p lang="es">Límites de velocidad y de ratio, cola, y un modo lento con su horario.</p></li>
+    <li><h3><span lang="en">Deleted means in the Trash</span><span lang="es">Borrar es mandar a la Papelera</span></h3>
+      <p lang="en">Your files are never gone for good, and only what belongs to the torrent moves.</p>
+      <p lang="es">Tus archivos nunca desaparecen del todo, y solo se mueve lo que es del torrent.</p></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span lang="en">Next to the other two</span><span lang="es">Al lado de los otros dos</span></h2>
+  <p class="lead" lang="en"><a href="https://github.com/qbittorrent/qBittorrent">qBittorrent</a> and <a href="https://github.com/transmission/transmission">Transmission</a> are the best known open source clients for the Mac. Checked against the source of both in December 2026.</p>
+  <p class="lead" lang="es"><a href="https://github.com/qbittorrent/qBittorrent">qBittorrent</a> y <a href="https://github.com/transmission/transmission">Transmission</a> son los clientes de código abierto más conocidos para el Mac. Comprobado con el código de los dos en diciembre de 2026.</p>
+  <div class="versus" tabindex="0" role="region" data-label-en="Comparison with other clients" data-label-es="Comparación con otros clientes">
+    <table>
+      <thead><tr><td></td><th scope="col">Magnetar</th><th scope="col">qBittorrent</th><th scope="col">Transmission</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span lang="en">Watching while it downloads</span><span lang="es">Ver mientras descarga</span></th><td data-app="Magnetar"><span lang="en">Built-in player, IINA or VLC, and the pieces it needs come first</span><span lang="es">Reproductor integrado, IINA o VLC, y las piezas que necesita van primero</span></td><td data-app="qBittorrent"><span lang="en">Opens the unfinished file in another player</span><span lang="es">Abre el archivo a medias en otro reproductor</span></td><td data-app="Transmission"><span lang="en">No switch for it in the Mac app yet</span><span lang="es">Todavía sin opción en la app de Mac</span></td></tr>
+        <tr><th scope="row"><span lang="en">Tied to the VPN</span><span lang="es">Atado a la VPN</span></th><td data-app="Magnetar"><span lang="en">Yes, everything stops without it</span><span lang="es">Sí, sin ella se para todo</span></td><td data-app="qBittorrent"><span lang="en">Yes</span><span lang="es">Sí</span></td><td data-app="Transmission"><span lang="en">Not yet</span><span lang="es">Todavía no</span></td></tr>
+        <tr><th scope="row"><span lang="en">RSS feeds</span><span lang="es">Canales RSS</span></th><td data-app="Magnetar"><span lang="en">Yes</span><span lang="es">Sí</span></td><td data-app="qBittorrent"><span lang="en">Yes</span><span lang="es">Sí</span></td><td data-app="Transmission">No</td></tr>
+        <tr><th scope="row"><span lang="en">Bringing torrents from the others</span><span lang="es">Traer torrents de los otros</span></th><td data-app="Magnetar"><span lang="en">Yes, with their progress</span><span lang="es">Sí, con su progreso</span></td><td data-app="qBittorrent">No</td><td data-app="Transmission">No</td></tr>
+        <tr><th scope="row"><span lang="en">New versions</span><span lang="es">Versiones nuevas</span></th><td data-app="Magnetar"><span lang="en">Shows what is new and installs it</span><span lang="es">Enseña lo nuevo y lo instala</span></td><td data-app="qBittorrent"><span lang="en">Opens the download page</span><span lang="es">Abre la página de descarga</span></td><td data-app="Transmission"><span lang="en">Shows what is new and installs it</span><span lang="es">Enseña lo nuevo y lo instala</span></td></tr>
+        <tr><th scope="row"><span lang="en">Where they are ahead</span><span lang="es">En qué van por delante</span></th><td data-app="Magnetar"></td><td data-app="qBittorrent"><span lang="en">Many years of use, control from a browser, search, Windows and Linux</span><span lang="es">Muchos años de uso, control desde el navegador, buscador, Windows y Linux</span></td><td data-app="Transmission"><span lang="en">Many years of use, control from a browser</span><span lang="es">Muchos años de uso, control desde el navegador</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div>
+    <h2><span lang="en">Install it</span><span lang="es">Instálalo</span></h2>
+    <p class="lead" lang="en">macOS stops it the first time because it is not notarized by Apple. That is only once: later versions arrive from the app itself, checked against the key it carries.</p>
+    <p class="lead" lang="es">macOS lo frena la primera vez porque no está notarizado por Apple. Es solo una vez: las versiones siguientes llegan desde la propia app, comprobadas con la clave que lleva dentro.</p>
+  </div>
+  <ol class="steps">
+    <li><p lang="en"><a href="https://github.com/JuanraZ89/magnetar/releases/latest">Download the zip</a>, open it, and move Magnetar to Applications.</p><p lang="es"><a href="https://github.com/JuanraZ89/magnetar/releases/latest">Descarga el zip</a>, ábrelo y mueve Magnetar a Aplicaciones.</p></li>
+    <li><p lang="en">Open it. When macOS refuses, go to <b>System Settings, Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</p><p lang="es">Ábrelo. Cuando macOS se niegue, ve a <b>Ajustes del Sistema, Privacidad y seguridad</b> y elige <b>Abrir igualmente</b>.</p></li>
+    <li><p lang="en">If you use a VPN, choose it in <b>Settings</b> before adding anything. The other peers of a torrent can see your address.</p><p lang="es">Si usas una VPN, elígela en <b>Ajustes</b> antes de añadir nada. Los demás pares de un torrent pueden ver tu dirección.</p></li>
+  </ol>
+</section>
+
+<footer>
+  <p lang="en">Magnetar is free software under the MIT License, built on libtorrent. What you download and share is up to you: please respect the law and the people who made it.</p>
+  <p lang="es">Magnetar es software libre con licencia MIT, hecho sobre libtorrent. Lo que descargas y compartes es cosa tuya: respeta la ley y a quienes lo hicieron.</p>
+  <a href="https://github.com/JuanraZ89/magnetar"><span lang="en">Source code</span><span lang="es">Código</span></a>
+  <a href="https://github.com/JuanraZ89/magnetar/issues"><span lang="en">Report a problem</span><span lang="es">Contar un problema</span></a>
+  <a href="https://juanraz89.github.io/mtpformac/"><span lang="en">MTP for Mac, for phones and consoles</span><span lang="es">MTP for Mac, para móviles y consolas</span></a>
+</footer>
+<script src="site/site.js"></script>
+<script src="site/star.js"></script>
+</body>
+</html>

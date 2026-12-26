@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"; NAME=Magnetar
-FEED="https://github.com/ounce-jailbreak/magnetar/releases/latest/download/appcast.xml"
+FEED="https://github.com/JuanraZ89/magnetar/releases/latest/download/appcast.xml"
 VERSION="$(tr -d '[:space:]' < VERSION)"
 BUILD="${BUILD_NUMBER:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
 SCRATCH="$ROOT/.build/release-build"

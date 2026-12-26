@@ -1,6 +1,7 @@
 <p align="center"><img src="docs/images/icon.png" width="128" alt=""></p>
 <h1 align="center">Magnetar</h1>
 <p align="center">A BitTorrent client for the Mac.</p>
+<p align="center"><a href="https://juanraz89.github.io/magnetar/">juanraz89.github.io/magnetar</a></p>
 
 ![Magnetar's overview](docs/images/overview.png)
 
@@ -43,7 +44,7 @@ Where the others are ahead: many years of use, and control from a browser. qBitt
 
 You need macOS 15 or later on Apple silicon.
 
-1. Download the zip from the [latest release](https://github.com/ounce-jailbreak/magnetar/releases/latest), open it, and move Magnetar to Applications.
+1. Download the zip from the [latest release](https://github.com/JuanraZ89/magnetar/releases/latest), open it, and move Magnetar to Applications.
 2. Open it. The app is not notarized by Apple, so macOS will refuse the first time: go to **System Settings › Privacy & Security** and choose **Open Anyway**.
 
 That is only once. The app tells you when there is a new version, shows what is new, and installs it with one click, after checking it against the key inside the app. Turn on “Update by itself”, there or in Settings, and it will not ask again.
@@ -51,7 +52,7 @@ That is only once. The app tells you when there is a new version, shows what is 
 ## Build it
 
 ```bash
-git clone https://github.com/ounce-jailbreak/magnetar && cd magnetar
+git clone https://github.com/JuanraZ89/magnetar && cd magnetar
 scripts/build-deps.sh     # once, some minutes: libtorrent, OpenSSL and Boost, into vendor/
 scripts/bundle.sh
 open build/Magnetar.app

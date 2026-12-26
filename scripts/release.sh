@@ -6,7 +6,7 @@
 # What is new goes in CHANGELOG.md, under "## <version>".
 set -euo pipefail
 cd "$(dirname "$0")/.."
-NAME=Magnetar; REPO=ounce-jailbreak/magnetar
+NAME=Magnetar; REPO=JuanraZ89/magnetar
 VERSION="$(tr -d '[:space:]' < VERSION)"; TAG="v$VERSION"; OUT="$PWD/build/release"
 fail() { echo "$1" >&2; exit 1; }
 
