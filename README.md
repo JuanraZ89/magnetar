@@ -22,6 +22,23 @@ Dark and light, English and Spanish. It tells you when there is a new version, a
 
 ![The list of torrents, with the peers of one of them](docs/images/peers.png)
 
+## Compared with other clients
+
+[qBittorrent](https://github.com/qbittorrent/qBittorrent) and [Transmission](https://github.com/transmission/transmission) are the two best known open source clients for the Mac. This is what Magnetar does differently, checked against both apps' source in December 2026.
+
+| | Magnetar | qBittorrent | Transmission |
+| --- | --- | --- | --- |
+| Made for the Mac | Yes, in Swift | Qt, the same on every system | Yes |
+| Watching while it downloads | Built-in player, IINA or VLC, and the pieces it needs come first | Opens the unfinished file in another player | No switch for it in the Mac app yet ([#6257](https://github.com/transmission/transmission/issues/6257)) |
+| Tied to the VPN | Yes, everything stops without it | Yes | Not yet ([#338](https://github.com/transmission/transmission/issues/338)) |
+| RSS feeds | Yes, each episode once | Yes, each episode once | No |
+| Bringing your torrents from the others | Yes, with their progress | No | No |
+| New versions | Shows what is new and installs it | Opens the download page | Shows what is new and installs it |
+
+The official BitTorrent app is neither open source nor free of ads: [its free version shows them](https://www.techradar.com/reviews/bittorrent). Magnetar has none.
+
+Where the others are ahead: many years of use, and control from a browser. qBittorrent also has search, and runs on Windows and Linux.
+
 ## Install
 
 You need macOS 15 or later on Apple silicon.
